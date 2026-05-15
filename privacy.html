@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — TMS → QBO Bill Poster</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAF7F2;
+      --ink: #1f1d1a;
+      --ink-soft: #5a544c;
+      --ink-faint: #8d877d;
+      --accent: #B8721B;
+      --rule: #d6d0c5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'IBM Plex Serif', Georgia, serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.7;
+      margin: 0;
+      padding: 60px 24px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    .brand {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 8px;
+    }
+    .crumb a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      border-bottom: 1px solid var(--rule);
+    }
+    .crumb a:hover { color: var(--accent); }
+    h1 {
+      font-size: 36px;
+      line-height: 1.2;
+      margin: 8px 0 8px;
+      font-weight: 500;
+    }
+    .effective {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-faint);
+      letter-spacing: 0.06em;
+      margin-bottom: 40px;
+    }
+    h2 {
+      font-size: 20px;
+      font-weight: 500;
+      margin: 36px 0 8px;
+      color: var(--accent);
+    }
+    h3 {
+      font-size: 15px;
+      font-weight: 500;
+      margin: 18px 0 6px;
+      color: var(--ink-soft);
+      font-family: 'IBM Plex Mono', monospace;
+      letter-spacing: 0.04em;
+    }
+    p { margin: 0 0 16px; }
+    ul {
+      padding-left: 24px;
+      margin: 0 0 16px;
+    }
+    li { margin-bottom: 6px; }
+    code, .kbd {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.92em;
+      background: rgba(184, 114, 27, 0.08);
+      padding: 1px 6px;
+      border-radius: 2px;
+    }
+    footer {
+      margin-top: 80px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-faint);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand">TMS → QBO</div>
+    <div class="crumb"><a href="./">&lsaquo; Back</a></div>
+    <h1>Privacy Policy</h1>
+    <p class="effective">Effective Date: May 9, 2026</p>
+
+    <h2>1. Scope</h2>
+    <p>
+      This Privacy Policy describes how the TMS → QBO Bill Poster
+      software (the "Software") collects, uses, and stores data when
+      used by authorized employees of SAP Logistics LLC.
+    </p>
+    <p>
+      The Software is an internal business tool. It is not available to
+      the general public, does not market to consumers, and does not
+      collect data from any individuals other than the authorized
+      employees using it on behalf of SAP Logistics LLC.
+    </p>
+
+    <h2>2. Information Collected</h2>
+
+    <h3>2.1 User credentials</h3>
+    <p>
+      When a user logs in, the Software stores their username and a
+      salted bcrypt hash of their password. The plain-text password is
+      never stored or transmitted to any server other than over
+      HTTPS-encrypted form submission.
+    </p>
+
+    <h3>2.2 Commission file uploads</h3>
+    <p>
+      Users upload weekly driver commission summary spreadsheets
+      (<code>.xlsx</code> or <code>.xlsm</code>). The Software parses
+      these files in memory, validates each line item against the
+      company's QuickBooks Online chart of accounts, and creates
+      corresponding bill records in QuickBooks Online. Uploaded files
+      are deleted from server storage within seconds of completing the
+      post.
+    </p>
+
+    <h3>2.3 QuickBooks Online data</h3>
+    <p>
+      Through Intuit's QuickBooks Online API, the Software accesses the
+      following entities in SAP Logistics LLC's QuickBooks company:
+    </p>
+    <ul>
+      <li><strong>Read:</strong> Vendor list, chart of accounts, classes, existing bills</li>
+      <li><strong>Write:</strong> New bill records and their associated line items</li>
+    </ul>
+    <p>
+      The Software does NOT access customer data, payroll data, banking
+      information, employee records, or any QuickBooks Online data
+      outside of bills, vendors, accounts, and classes. Authentication
+      is performed via OAuth 2.0 with rotating refresh tokens.
+    </p>
+
+    <h3>2.4 Audit log</h3>
+    <p>
+      For every bill posting attempt, the Software records: timestamp,
+      bill document number, vendor name, dollar amount, line count,
+      status (posted / skipped / failed), the QuickBooks bill ID once
+      posted, the username of the person who initiated the attempt,
+      and any error message. This audit log is retained indefinitely
+      for internal record-keeping.
+    </p>
+
+    <h2>3. Storage and Security</h2>
+    <p>
+      All data is stored on encrypted persistent storage provided by
+      our hosting provider, Render.com. Encryption at rest is provided
+      by the underlying storage infrastructure. Encryption in transit
+      is provided by TLS 1.2+ (HTTPS) for all communications between
+      users, the Software, and the Intuit QuickBooks Online API.
+    </p>
+    <p>
+      OAuth refresh tokens and API credentials are stored in encrypted
+      environment configuration. Access to the underlying servers is
+      limited to authorized administrators of SAP Logistics LLC.
+    </p>
+
+    <h2>4. Third-Party Services</h2>
+    <p>
+      The Software relies on the following third-party services:
+    </p>
+    <ul>
+      <li>
+        <strong>Intuit QuickBooks Online API</strong> — for reading and writing
+        bill data. Subject to Intuit's own privacy and security practices.
+      </li>
+      <li>
+        <strong>Render.com</strong> — application hosting and persistent storage.
+        Subject to Render's privacy policy.
+      </li>
+      <li>
+        <strong>GitHub</strong> — source-code hosting only. No user data, commission
+        data, or QuickBooks data is transmitted to or stored on GitHub.
+      </li>
+    </ul>
+
+    <h2>5. Data Retention</h2>
+    <ul>
+      <li><strong>Audit log:</strong> retained indefinitely for record-keeping purposes</li>
+      <li><strong>Uploaded commission files:</strong> deleted within seconds of posting completion</li>
+      <li><strong>OAuth refresh tokens:</strong> rotated on every API refresh; the previous token is invalidated by Intuit</li>
+      <li><strong>User credentials:</strong> retained while user is active; removed promptly upon role change or termination</li>
+    </ul>
+
+    <h2>6. Access and Sharing</h2>
+    <p>
+      Access to the Software and the data it processes is limited to
+      authorized employees and contractors of SAP Logistics LLC. We do
+      not sell, rent, or share user or QuickBooks data with any third
+      party, except as strictly necessary to operate the Software
+      (i.e., transmitting bills to Intuit's QuickBooks Online API
+      and hosting via Render).
+    </p>
+
+    <h2>7. User Rights</h2>
+    <p>
+      As a user, you may:
+    </p>
+    <ul>
+      <li>Request a copy of the audit log entries associated with your username</li>
+      <li>Request correction or deletion of your username from the system</li>
+      <li>Request that your refresh token be revoked, terminating the Software's ability to act on the connected QuickBooks Online account</li>
+    </ul>
+    <p>
+      For any such request, contact tech@goexpressit.com.
+    </p>
+
+    <h2>8. Children's Privacy</h2>
+    <p>
+      The Software is an internal business tool and is not directed to
+      children under 13. We do not knowingly collect personal
+      information from children.
+    </p>
+
+    <h2>9. Changes to This Policy</h2>
+    <p>
+      We may update this Privacy Policy from time to time. The
+      "Effective Date" above will be updated. Material changes will be
+      communicated to all authorized users in advance of taking effect.
+    </p>
+
+    <h2>10. Contact</h2>
+    <p>
+      For privacy questions, concerns, or requests, contact:
+      tech@goexpressit.com
+    </p>
+
+    <footer>
+      © 2026 SAP Logistics LLC.  All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>

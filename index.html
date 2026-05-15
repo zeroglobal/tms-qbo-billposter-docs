@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TMS → QBO Bill Poster</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Serif:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAF7F2;
+      --ink: #1f1d1a;
+      --ink-soft: #5a544c;
+      --ink-faint: #8d877d;
+      --accent: #B8721B;
+      --rule: #d6d0c5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'IBM Plex Serif', Georgia, serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      margin: 0;
+      padding: 60px 24px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    .brand {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: 42px;
+      line-height: 1.15;
+      margin: 0 0 16px;
+      font-weight: 500;
+    }
+    h1 em {
+      color: var(--accent);
+      font-style: italic;
+      font-weight: 400;
+    }
+    .lede {
+      font-size: 17px;
+      color: var(--ink-soft);
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+    .doc-links {
+      display: grid;
+      gap: 12px;
+      margin-top: 32px;
+    }
+    .doc-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      background: #fff;
+      text-decoration: none;
+      color: var(--ink);
+      transition: border-color .12s, transform .12s;
+    }
+    .doc-link:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .doc-link .title {
+      font-size: 18px;
+      font-weight: 500;
+    }
+    .doc-link .desc {
+      font-size: 13px;
+      color: var(--ink-faint);
+      margin-top: 2px;
+    }
+    .doc-link .arrow {
+      color: var(--accent);
+      font-style: italic;
+    }
+    footer {
+      margin-top: 80px;
+      padding-top: 24px;
+      border-top: 1px solid var(--rule);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-faint);
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand">TMS → QBO</div>
+    <h1>Bill Poster <em>legal.</em></h1>
+    <p class="lede">
+      An internal commission-bill posting tool used by SAP Logistics LLC for
+      its own QuickBooks Online account. Below are the legal documents
+      governing its use.
+    </p>
+
+    <div class="doc-links">
+      <a class="doc-link" href="./eula.html">
+        <div>
+          <div class="title">End User License Agreement</div>
+          <div class="desc">Terms of use for authorized users</div>
+        </div>
+        <span class="arrow">read &rsaquo;</span>
+      </a>
+
+      <a class="doc-link" href="./privacy.html">
+        <div>
+          <div class="title">Privacy Policy</div>
+          <div class="desc">What data is collected, how it's stored, who can access it</div>
+        </div>
+        <span class="arrow">read &rsaquo;</span>
+      </a>
+    </div>
+
+    <footer>
+      © 2026 SAP Logistics LLC. For inquiries: tech@goexpressit.com
+    </footer>
+  </div>
+</body>
+</html>
